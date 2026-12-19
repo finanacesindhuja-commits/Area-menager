@@ -1,9 +1,15 @@
-const defaultApiUrl = import.meta.env.PROD
-  ? 'https://area-menager.onrender.com'
-  : 'http://localhost:5002';
+const PROD_API_URL = 'https://area-menager.onrender.com';
+const defaultApiUrl = import.meta.env.PROD ? PROD_API_URL : 'http://localhost:5002';
 const envUrl = import.meta.env.VITE_API_URL?.trim();
+const isLocalHost =
+  typeof window !== 'undefined' &&
+  /^(localhost|127\.0\.0\.1|\[?::1\]?)$/i.test(window.location.hostname);
+const isEnvLocal =
+  Boolean(envUrl) &&
+  /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?(\/|$)/i.test(envUrl);
+const resolvedUrl = envUrl && !(isEnvLocal && !isLocalHost) ? envUrl : defaultApiUrl;
 
-export const API_URL = (envUrl || defaultApiUrl).replace(/\/+$/, '');
+export const API_URL = resolvedUrl.replace(/\/+$/, '');
 export const APP_NAME = import.meta.env.VITE_APP_NAME || 'Area Manager';
 
 export function isAreaManagerAuthenticated() {

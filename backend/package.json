@@ -1,0 +1,25 @@
+{
+  "name": "area-manager-backend",
+  "version": "1.0.0",
+  "description": "Standalone backend for Area Manager Portal (Amount Approval, Sanction Tracker, Schedule Date)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.101.0",
+    "compression": "^1.8.1",
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "node-cache": "^5.1.2"
+  }
+}

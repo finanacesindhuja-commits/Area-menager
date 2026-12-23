@@ -1,6 +1,7 @@
-const PROD_API_URL = 'https://area-menager.onrender.com';
+const PROD_API_URL = 'https://ojhxryeefkzhgwxwgsxj.supabase.co/functions/v1/area-manager-api';
 const defaultApiUrl = import.meta.env.PROD ? PROD_API_URL : 'http://localhost:5002';
-const envUrl = import.meta.env.VITE_API_URL?.trim();
+const rawEnvUrl = import.meta.env.VITE_API_URL?.trim();
+const envUrl = rawEnvUrl && !rawEnvUrl.includes('area-menager.onrender.com') ? rawEnvUrl : '';
 const isLocalHost =
   typeof window !== 'undefined' &&
   /^(localhost|127\.0\.0\.1|\[?::1\]?)$/i.test(window.location.hostname);
